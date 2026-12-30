@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WooCraft Ops — Refund Radar &amp; DeclineGuard for WooCommerce</title>
+  <meta name="description" content="Read-only cohort refund analytics and card-testing-safe failed-order recovery plugins for WooCommerce. HPOS compatible, zero cloud PII, English &amp; Turkish.">
+  <link rel="canonical" href="https://gobinik44-beep.github.io/woocraft-ops/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n-en="Skip to content" data-i18n-tr="İçeriğe geç">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="6" fill="#0a6b66" stroke="#5fd1c7" stroke-width="1.5"/>
+          <path d="M9 11h14M9 16h9M9 21h14" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M21 14l3 2-3 2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>WooCraft Ops</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page" data-i18n-en="Overview" data-i18n-tr="Genel Bakış">Overview</a>
+        <a href="refund-radar.html">Refund Radar</a>
+        <a href="declineguard.html">DeclineGuard</a>
+        <a href="docs.html" data-i18n-en="Docs" data-i18n-tr="Doküman">Docs</a>
+        <a href="legal.html" data-i18n-en="Legal &amp; Refund" data-i18n-tr="Yasal &amp; İade">Legal &amp; Refund</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="tr" aria-pressed="false">TR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="status-bar" role="status">
+    <div class="wrap status-bar-inner">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span data-i18n-en="Pre-launch status: Refund Radar is Awaiting Review on WordPress.org; DeclineGuard is queued behind it. Paid Pro checkouts open after domain and merchant verification."
+            data-i18n-tr="Yayın öncesi durum: Refund Radar, WordPress.org incelemesinde (Awaiting Review); DeclineGuard sıradadır. Pro ödemeleri alan adı ve satıcı doğrulaması sonrası açılacaktır.">
+        Pre-launch status: Refund Radar is Awaiting Review on WordPress.org; DeclineGuard is queued behind it. Paid Pro checkouts open after domain and merchant verification.
+      </span>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1 data-i18n-en="Catch refund leaks and card-testing bots before they drain your store."
+              data-i18n-tr="İade kaçaklarını ve kart-test botlarını mağazanıza zarar vermeden ayırın.">
+            Catch refund leaks and card-testing bots before they drain your store.
+          </h1>
+          <p class="hero-lead"
+             data-i18n-en="Two focused, zero-cloud WooCommerce plugins built for store operators who want exact cohort math and safe failed-payment recovery, in both English and Turkish."
+             data-i18n-tr="Doğru kohort iade hesabı ve güvenli başarısız ödeme kurtarma isteyen mağaza sahipleri için sıfır bulut bağımlı, İngilizce ve Türkçe iki odaklı WooCommerce eklentisi.">
+            Two focused, zero-cloud WooCommerce plugins built for store operators who want exact cohort math and safe failed-payment recovery, in both English and Turkish.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pricing" data-i18n-en="View Pricing &amp; Status" data-i18n-tr="Fiyatları ve Durumu Gör">View Pricing &amp; Status</a>
+            <a class="btn btn-ghost-light" href="docs.html" data-i18n-en="Read Documentation" data-i18n-tr="Dokümantasyonu Oku">Read Documentation</a>
+          </div>
+          <dl class="manifest-specs">
+            <div>
+              <dt data-i18n-en="Compatibility" data-i18n-tr="Uyumluluk">Compatibility</dt>
+              <dd>WP 6.4–7.2 · HPOS · PHP 8.0+</dd>
+            </div>
+            <div>
+              <dt data-i18n-en="Cloud / PII Sent" data-i18n-tr="Bulut / PII Aktarımı">Cloud / PII Sent</dt>
+              <dd data-i18n-en="0 bytes (local WP DB)" data-i18n-tr="0 bayt (yerel WP DB)">0 bytes (local WP DB)</dd>
+            </div>
+            <div>
+              <dt data-i18n-en="Verified Tests" data-i18n-tr="Doğrulanan Testler">Verified Tests</dt>
+              <dd data-i18n-en="22/22 PHP 8.4 · PCP 2.2.0" data-i18n-tr="22/22 PHP 8.4 · PCP 2.2.0">22/22 PHP 8.4 · PCP 2.2.0</dd>
+            </div>
+            <div>
+              <dt data-i18n-en="Built-in Locales" data-i18n-tr="Yerleşik Diller">Built-in Locales</dt>
+              <dd>en_US · tr_TR (.mo + .l10n.php)</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="gate-panel" aria-label="Interactive inspection simulator">
+          <div class="gate-tabs" role="tablist">
+            <button type="button" role="tab" class="gate-tab" data-gate-tab="refund" aria-selected="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              Refund Radar
+            </button>
+            <button type="button" role="tab" class="gate-tab" data-gate-tab="decline" aria-selected="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>
+              DeclineGuard
+            </button>
+          </div>
+          <div class="gate-body">
+            <div class="gate-meta">
+              <span class="synthetic-tag" data-i18n-en="SYNTHETIC SAMPLE DATA" data-i18n-tr="SENTETİK ÖRNEK VERİ">SYNTHETIC SAMPLE DATA</span>
+              <span id="gate-detail" data-i18n-en="Click any row to isolate that cohort's calculation rule." data-i18n-tr="Herhangi bir satıra tıklayarak o kohortun kuralını izole edin.">Click any row to isolate that cohort's calculation rule.</span>
+            </div>
+            <div class="gate-controls" id="gate-filters"></div>
+            <div class="manifest-table-wrap" id="gate-mount"></div>
+            <div class="gate-summary" id="gate-summary"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="plugins">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n-en="Built like a customs manifest, not a bloated plugin suite"
+              data-i18n-tr="Şişkin eklenti paketleri gibi değil, gümrük manifestosu gibi net">
+            Built like a customs manifest, not a bloated plugin suite
+          </h2>
+          <p data-i18n-en="Every number traces to its source order, every warning states its threshold, and neither plugin injects scripts or styles into your customer checkout."
+             data-i18n-tr="Her sayı kaynak siparişine bağlanır, her uyarı eşiğini açıkça yazar ve hiçbir eklenti ödeme sayfanıza JS veya CSS yüklemez.">
+            Every number traces to its source order, every warning states its threshold, and neither plugin injects scripts or styles into your customer checkout.
+          </p>
+        </div>
+
+        <article class="product-band">
+          <div>
+            <h3>Refund Radar for WooCommerce</h3>
+            <p data-i18n-en="Default WooCommerce Analytics logs refunds on the refund date, masking which SKUs actually lose margin after a 30-day return window. Refund Radar ties every line-item refund back to its original sale cohort."
+               data-i18n-tr="Standart WooCommerce raporları iadeyi iade tarihinde yazar; 30 günlük süre sonunda hangi SKU'nun gerçekten zarar ettirdiğini gizler. Refund Radar her kalem iadesini orijinal satış kohortuna bağlar.">
+              Default WooCommerce Analytics logs refunds on the refund date, masking which SKUs actually lose margin after a 30-day return window. Refund Radar ties every line-item refund back to its original sale cohort.
+            </p>
+            <ul class="check-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span data-i18n-en="Separates mature 30-day sales from pending orders so rates never deflate artificially." data-i18n-tr="30 günlük olgun satışları bekleyen siparişlerden ayırır; oranlar yapay olarak düşük görünmez.">Separates mature 30-day sales from pending orders so rates never deflate artificially.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span data-i18n-en="Flags unmapped order-level refunds above 20% and mixed-currency scans transparently." data-i18n-tr="%20 üzerindeki eşlenmemiş sipariş iadelerini ve karma para birimlerini şeffafça işaretler.">Flags unmapped order-level refunds above 20% and mixed-currency scans transparently.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span data-i18n-en="RFC-4180 formula-safe CSV export, zero customer PII, read-only HPOS queries." data-i18n-tr="RFC-4180 formül-enjeksiyonu korumalı CSV dışa aktarım, sıfır müşteri PII, salt okunur HPOS.">RFC-4180 formula-safe CSV export, zero customer PII, read-only HPOS queries.</span></li>
+            </ul>
+            <a class="btn btn-outline btn-sm" href="refund-radar.html" data-i18n-en="Inspect Refund Radar" data-i18n-tr="Refund Radar Detayları">Inspect Refund Radar</a>
+          </div>
+          <figure class="diagram-frame">
+            <svg viewBox="0 0 460 190" width="100%" role="img" aria-label="Refund cohort attribution diagram">
+              <rect x="8" y="12" width="130" height="58" rx="6" fill="#0e2738"/>
+              <text x="73" y="36" text-anchor="middle" fill="#ffffff" font-family="Public Sans, sans-serif" font-size="12" font-weight="700">Sale Cohort</text>
+              <text x="73" y="54" text-anchor="middle" fill="#adc2d1" font-family="JetBrains Mono, monospace" font-size="10">Oct 01 · $200</text>
+              <path d="M138 41h46" stroke="#0a6b66" stroke-width="2"/>
+              <path d="M178 36l8 5-8 5" fill="#0a6b66"/>
+              <rect x="188" y="12" width="130" height="58" rx="6" fill="#e1f1ef" stroke="#0a6b66" stroke-width="1.5"/>
+              <text x="253" y="36" text-anchor="middle" fill="#064d49" font-family="Public Sans, sans-serif" font-size="12" font-weight="700">30d Mature</text>
+              <text x="253" y="54" text-anchor="middle" fill="#064d49" font-family="JetBrains Mono, monospace" font-size="10">Refund $100 → 50%</text>
+              <rect x="336" y="12" width="116" height="58" rx="6" fill="#fbf2de" stroke="#8a5a09" stroke-width="1.5"/>
+              <text x="394" y="36" text-anchor="middle" fill="#5a3a05" font-family="Public Sans, sans-serif" font-size="12" font-weight="700">&lt;30d Pending</text>
+              <text x="394" y="54" text-anchor="middle" fill="#5a3a05" font-family="JetBrains Mono, monospace" font-size="10">Excluded</text>
+              <line x1="8" y1="96" x2="452" y2="96" stroke="#cbd4dc" stroke-dasharray="4 4"/>
+              <rect x="8" y="114" width="210" height="62" rx="6" fill="#fbe9e7" stroke="#b9382c" stroke-width="1.5"/>
+              <text x="113" y="139" text-anchor="middle" fill="#8f261c" font-family="Public Sans, sans-serif" font-size="12" font-weight="700">Unmapped &gt;20% Gate</text>
+              <text x="113" y="158" text-anchor="middle" fill="#6e1c14" font-family="JetBrains Mono, monospace" font-size="10">$40 / $140 = 28.6% WARN</text>
+              <rect x="238" y="114" width="214" height="62" rx="6" fill="#f3f5f7" stroke="#98a8b5" stroke-width="1.5"/>
+              <text x="345" y="139" text-anchor="middle" fill="#0e2738" font-family="Public Sans, sans-serif" font-size="12" font-weight="700">Safe CSV Export</text>
+              <text x="345" y="158" text-anchor="middle" fill="#3c5060" font-family="JetBrains Mono, monospace" font-size="10">=CMD → '=CMD (neutralized)</text>
+            </svg>
+            <figcaption data-i18n-en="Threshold logic matches RR_Calculator in v1.0.0" data-i18n-tr="Eşik mantığı v1.0.0 RR_Calculator ile birebir eşleşir">Threshold logic matches RR_Calculator in v1.0.0</figcaption>
+          </figure>
+        </article>
+
+        <article class="product-band">
+          <figure class="diagram-frame">
+            <svg viewBox="0 0 460 190" width="100%" role="img" aria-label="DeclineGuard card-testing filter diagram">
+              <rect x="8" y="16" width="124" height="156" rx="6" fill="#0e2738"/>
+              <text x="70" y="42" text-anchor="middle" fill="#ffffff" font-family="Public Sans, sans-serif" font-size="12" font-weight="700">Failed Orders</text>
+              <text x="70" y="68" text-anchor="middle" fill="#adc2d1" font-family="JetBrains Mono, monospace" font-size="10">#101–103 burst</text>
+              <text x="70" y="90" text-anchor="middle" fill="#adc2d1" font-family="JetBrains Mono, monospace" font-size="10">#104–106 do_not_honor</text>
+              <text x="70" y="118" text-anchor="middle" fill="#5fd1c7" font-family="JetBrains Mono, monospace" font-size="10">#107 3DS timeout</text>
+              <text x="70" y="140" text-anchor="middle" fill="#5fd1c7" font-family="JetBrains Mono, monospace" font-size="10">#201 NAT (3d span)</text>
+              <path d="M132 68h44M132 130h44" stroke="#98a8b5" stroke-width="2"/>
+              <rect x="178" y="22" width="136" height="68" rx="6" fill="#fbe9e7" stroke="#b9382c" stroke-width="1.5"/>
+              <text x="246" y="48" text-anchor="middle" fill="#8f261c" font-family="Public Sans, sans-serif" font-size="12" font-weight="700">Fraud / Bot Gate</text>
+              <text x="246" y="68" text-anchor="middle" fill="#6e1c14" font-family="JetBrains Mono, monospace" font-size="10">10m burst · Gmail alias</text>
+              <rect x="178" y="106" width="136" height="60" rx="6" fill="#e1f1ef" stroke="#0a6b66" stroke-width="1.5"/>
+              <text x="246" y="132" text-anchor="middle" fill="#064d49" font-family="Public Sans, sans-serif" font-size="12" font-weight="700">Real Buyer Lane</text>
+              <text x="246" y="150" text-anchor="middle" fill="#064d49" font-family="JetBrains Mono, monospace" font-size="10">Signed opt-out token</text>
+              <path d="M314 56h32" stroke="#b9382c" stroke-width="2"/>
+              <path d="M314 136h32" stroke="#0a6b66" stroke-width="2"/>
+              <rect x="348" y="28" width="104" height="54" rx="6" fill="#ffffff" stroke="#b9382c" stroke-width="1.5"/>
+              <text x="400" y="52" text-anchor="middle" fill="#8f261c" font-family="Public Sans, sans-serif" font-size="11" font-weight="700">NO EMAIL</text>
+              <text x="400" y="68" text-anchor="middle" fill="#6e1c14" font-family="JetBrains Mono, monospace" font-size="9">HTTPS alert (Pro)</text>
+              <rect x="348" y="110" width="104" height="54" rx="6" fill="#0a6b66"/>
+              <text x="400" y="134" text-anchor="middle" fill="#ffffff" font-family="Public Sans, sans-serif" font-size="11" font-weight="700">Retry Link</text>
+              <text x="400" y="150" text-anchor="middle" fill="#d6ebe8" font-family="JetBrains Mono, monospace" font-size="9">30m / 6h / 24h</text>
+            </svg>
+            <figcaption data-i18n-en="Threshold logic matches FOR_Classifier in v1.0.0" data-i18n-tr="Eşik mantığı v1.0.0 FOR_Classifier ile birebir eşleşir">Threshold logic matches FOR_Classifier in v1.0.0</figcaption>
+          </figure>
+          <div>
+            <h3>DeclineGuard for WooCommerce</h3>
+            <p data-i18n-en="Not every failed WooCommerce order is a lost sale: emailing a card-testing attack wrecks your SMTP sender reputation. DeclineGuard diagnoses gateway notes and filters bursts before a single retry email leaves."
+               data-i18n-tr="Her başarısız sipariş kayıp satış değildir; kart-test saldırısına e-posta atmak SMTP itibarınızı yakar. DeclineGuard, tek bir e-posta çıkmadan önce ödeme notlarını sınıflandırır ve bot dalgasını izole eder.">
+              Not every failed WooCommerce order is a lost sale: emailing a card-testing attack wrecks your SMTP sender reputation. DeclineGuard diagnoses gateway notes and filters bursts before a single retry email leaves.
+            </p>
+            <ul class="check-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span data-i18n-en="Word-boundary regex classifier: fraud codes always beat SCA, and 'sca' never falsely matches 'scale'." data-i18n-tr="Kelime-sınır regex sınıflandırıcı: fraud her zaman SCA'dan önceliklidir; 'sca', 'scale' ile çakışmaz.">Word-boundary regex classifier: fraud codes always beat SCA, and 'sca' never falsely matches 'scale'.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span data-i18n-en="Pro 3-step Action Scheduler sequence re-checks bot waves before every send and cancels on payment." data-i18n-tr="Pro 3 adımlı Action Scheduler dizisi her gönderim öncesi bot kontrolü yapar ve ödemede iptal olur.">Pro 3-step Action Scheduler sequence re-checks bot waves before every send and cancels on payment.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span data-i18n-en="24-char signed opt-out token (hash_equals), SMTP health test, zero checkout JS/CSS." data-i18n-tr="24 karakter imzalı opt-out token (hash_equals), SMTP sağlık testi, ödeme sayfasında sıfır JS/CSS.">24-char signed opt-out token (hash_equals), SMTP health test, zero checkout JS/CSS.</span></li>
+            </ul>
+            <a class="btn btn-outline btn-sm" href="declineguard.html" data-i18n-en="Inspect DeclineGuard" data-i18n-tr="DeclineGuard Detayları">Inspect DeclineGuard</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n-en="Transparent annual licensing, 14-day refund policy"
+              data-i18n-tr="Şeffaf yıllık lisanslama, 14 günlük iade politikası">
+            Transparent annual licensing, 14-day refund policy
+          </h2>
+          <p data-i18n-en="Core diagnostic plugins will be free on WordPress.org (GPL v2+). Optional Pro add-ons are billed yearly with automatic license keys via Merchant of Record (Freemius or Dodo Payments; live checkout opens after account verification)."
+             data-i18n-tr="Temel teşhis eklentileri WordPress.org'da ücretsizdir (GPL v2+). İsteğe bağlı Pro eklentileri yıllık faturalanır ve otomatik lisans anahtarıyla teslim edilir (canlı ödeme doğrulama sonrası açılacaktır).">
+            Core diagnostic plugins will be free on WordPress.org (GPL v2+). Optional Pro add-ons are billed yearly with automatic license keys via Merchant of Record (Freemius or Dodo Payments; live checkout opens after account verification).
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="ledger-table">
+            <h3>Refund Radar for WooCommerce</h3>
+            <div class="tier-row">
+              <span class="tier-name" data-i18n-en="Free Core (WordPress.org)" data-i18n-tr="Ücretsiz Çekirdek (WordPress.org)">Free Core (WordPress.org)</span>
+              <span class="tier-price">$0</span>
+              <p class="tier-desc" data-i18n-en="Manual cohort scan, >20% unmapped warning, mixed-currency flag, formula-safe CSV, EN + TR." data-i18n-tr="Manuel kohort tarama, >%20 eşlenmemiş uyarısı, karma para birimi bayrağı, güvenli CSV, EN + TR.">Manual cohort scan, &gt;20% unmapped warning, mixed-currency flag, formula-safe CSV, EN + TR.</p>
+              <span class="tier-id">Status: Awaiting Review on WordPress.org</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-name" data-i18n-en="Pro — 1 Site (Annual)" data-i18n-tr="Pro — 1 Site (Yıllık)">Pro — 1 Site (Annual)</span>
+              <span class="tier-price">$99/yr</span>
+              <p class="tier-desc" data-i18n-en="Daily Action Scheduler scans, variation/SKU/size/color breakdown, real-baseline spike alerts." data-i18n-tr="Günlük Action Scheduler tarama, varyasyon/SKU kırılımı, gerçek bazlı anomali uyarıları.">Daily Action Scheduler scans, variation/SKU/size/color breakdown, real-baseline spike alerts.</p>
+              <span class="tier-id">Freemius Plan 91919 · Dodo Test pdt_0NvAvEiUHyTXbst2rBLAT</span>
+            </div>
+            <div class="ledger-foot">
+              <span style="font-size:0.84rem;color:var(--ink-muted);" data-i18n-en="14-day strict refund policy" data-i18n-tr="14 gün katı iade politikası">14-day strict refund policy</span>
+              <a class="btn btn-primary btn-sm" href="mailto:atesinkiki@gmail.com?subject=Refund%20Radar%20Pro%20Launch%20Notification" data-i18n-en="Request launch email" data-i18n-tr="Yayın bildirimi iste">Request launch email</a>
+            </div>
+          </div>
+
+          <div class="ledger-table">
+            <h3>DeclineGuard for WooCommerce</h3>
+            <div class="tier-row">
+              <span class="tier-name" data-i18n-en="Free Core (WordPress.org)" data-i18n-tr="Ücretsiz Çekirdek (WordPress.org)">Free Core (WordPress.org)</span>
+              <span class="tier-price">$0</span>
+              <p class="tier-desc" data-i18n-en="Gateway diagnosis, bot-wave isolation, one-click retry email, signed opt-out, SMTP test, EN + TR." data-i18n-tr="Gateway teşhisi, bot dalgası izolasyonu, tek tık e-posta, imzalı opt-out, SMTP testi, EN + TR.">Gateway diagnosis, bot-wave isolation, one-click retry email, signed opt-out, SMTP test, EN + TR.</p>
+              <span class="tier-id">Status: Queued behind Refund Radar WP.org review</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-name" data-i18n-en="Pro — Single Site (Annual)" data-i18n-tr="Pro — Tek Site (Yıllık)">Pro — Single Site (Annual)</span>
+              <span class="tier-price">$59/yr</span>
+              <p class="tier-desc" data-i18n-en="3-step Action Scheduler sequence, idempotency lock, pre-send bot re-check, HTTPS alerts." data-i18n-tr="3 adımlı Action Scheduler dizisi, idempotency kilidi, gönderim öncesi bot kontrolü, HTTPS uyarıları.">3-step Action Scheduler sequence, idempotency lock, pre-send bot re-check, HTTPS alerts.</p>
+              <span class="tier-id">Dodo Test pdt_0NvAvZkLSMSymkX8BCUL2</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-name" data-i18n-en="Pro — 5 Sites (Annual)" data-i18n-tr="Pro — 5 Site (Yıllık)">Pro — 5 Sites (Annual)</span>
+              <span class="tier-price">$119/yr</span>
+              <span class="tier-id">Dodo Test pdt_0NvAvrRaqiGuFqXn9CyKm</span>
+            </div>
+            <div class="tier-row">
+              <span class="tier-name" data-i18n-en="Pro — 25 Sites (Annual)" data-i18n-tr="Pro — 25 Site (Yıllık)">Pro — 25 Sites (Annual)</span>
+              <span class="tier-price">$199/yr</span>
+              <span class="tier-id">Dodo Test pdt_0NvAw8iztkOiQbiffgExU</span>
+            </div>
+            <div class="ledger-foot">
+              <span style="font-size:0.84rem;color:var(--ink-muted);" data-i18n-en="14-day strict refund policy" data-i18n-tr="14 gün katı iade politikası">14-day strict refund policy</span>
+              <a class="btn btn-primary btn-sm" href="mailto:atesinkiki@gmail.com?subject=DeclineGuard%20Pro%20Launch%20Notification" data-i18n-en="Request launch email" data-i18n-tr="Yayın bildirimi iste">Request launch email</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 data-i18n-en="Why we ship native Turkish alongside English from day one"
+              data-i18n-tr="Neden ilk günden İngilizce ile birlikte tam Türkçe yayınlıyoruz">
+            Why we ship native Turkish alongside English from day one
+          </h2>
+          <p data-i18n-en="Our live audit of 19 WordPress.org plugins across speed, database, debug, and WooCommerce refund/failed-order categories (GlotPress >=90% official packs) showed major non-English gaps outside cache plugins."
+             data-i18n-tr="Hız, veritabanı, hata ayıklama ve WooCommerce iade/başarısız sipariş kategorilerinde 19 WordPress.org eklentisi üzerinde yaptığımız canlı denetim (resmi GlotPress >=%90 paketler) önbellek dışındaki kategorilerde ciddi dil boşluğu gösterdi.">
+            Our live audit of 19 WordPress.org plugins across speed, database, debug, and WooCommerce refund/failed-order categories (GlotPress &gt;=90% official packs) showed major non-English gaps outside cache plugins.
+          </p>
+        </div>
+
+        <div class="audit-bar-list" aria-label="Missing official GlotPress translation packs out of 19 audited plugins">
+          <div class="audit-bar-row"><span class="mono">ar</span><div class="audit-track"><div class="audit-fill" style="width:84.2%"></div></div><span class="num">16 / 19 (84%)</span></div>
+          <div class="audit-bar-row"><span class="mono">id_ID</span><div class="audit-track"><div class="audit-fill" style="width:84.2%"></div></div><span class="num">16 / 19 (84%)</span></div>
+          <div class="audit-bar-row"><span class="mono">vi</span><div class="audit-track"><div class="audit-fill" style="width:78.9%"></div></div><span class="num">15 / 19 (79%)</span></div>
+          <div class="audit-bar-row"><span class="mono">pt_BR</span><div class="audit-track"><div class="audit-fill" style="width:52.6%"></div></div><span class="num">10 / 19 (53%)</span></div>
+          <div class="audit-bar-row"><span class="mono">tr_TR</span><div class="audit-track"><div class="audit-fill is-tr" style="width:47.4%"></div></div><span class="num"><strong>9 / 19 (47%)</strong></span></div>
+          <div class="audit-bar-row"><span class="mono">pl_PL</span><div class="audit-track"><div class="audit-fill" style="width:47.4%"></div></div><span class="num">9 / 19 (47%)</span></div>
+        </div>
+        <p style="margin-top:0.9rem;font-size:0.86rem;color:var(--ink-muted);"
+           data-i18n-en="Both plugins ship round-trip verified .pot, .po, binary .mo, and WordPress 6.5–7.2 .l10n.php Turkish catalogs (85/85 messages across Refund Radar &amp; DeclineGuard)."
+           data-i18n-tr="Her iki eklenti de doğrulanmış .pot, .po, ikili .mo ve WordPress 6.5–7.2 .l10n.php Türkçe kataloglarıyla gelir (Refund Radar + DeclineGuard toplam 85/85 mesaj).">
+          Both plugins ship round-trip verified <code>.pot</code>, <code>.po</code>, binary <code>.mo</code>, and WordPress 6.5–7.2 <code>.l10n.php</code> Turkish catalogs (85/85 messages across Refund Radar &amp; DeclineGuard).
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h4>WooCraft Ops</h4>
+          <p style="margin:0;font-size:0.88rem;max-width:40ch;"
+             data-i18n-en="Independent WooCommerce plugin studio operated individually from Turkey. Zero cloud tracking, HPOS-first architecture, English &amp; Turkish support."
+             data-i18n-tr="Türkiye'den bireysel olarak yürütülen bağımsız WooCommerce eklenti stüdyosu. Sıfır bulut izleme, HPOS öncelikli mimari, İngilizce ve Türkçe destek.">
+            Independent WooCommerce plugin studio operated individually from Turkey. Zero cloud tracking, HPOS-first architecture, English &amp; Turkish support.
+          </p>
+        </div>
+        <div>
+          <h4 data-i18n-en="Plugins" data-i18n-tr="Eklentiler">Plugins</h4>
+          <ul>
+            <li><a href="refund-radar.html">Refund Radar</a></li>
+            <li><a href="declineguard.html">DeclineGuard</a></li>
+            <li><a href="docs.html" data-i18n-en="Documentation" data-i18n-tr="Dokümantasyon">Documentation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n-en="Compliance" data-i18n-tr="Uyumluluk">Compliance</h4>
+          <ul>
+            <li><a href="legal.html#privacy" data-i18n-en="Privacy Policy" data-i18n-tr="Gizlilik Politikası">Privacy Policy</a></li>
+            <li><a href="legal.html#terms" data-i18n-en="Terms of Service" data-i18n-tr="Kullanım Koşulları">Terms of Service</a></li>
+            <li><a href="legal.html#refunds" data-i18n-en="14-Day Refund Policy" data-i18n-tr="14 Günlük İade Politikası">14-Day Refund Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n-en="Support" data-i18n-tr="Destek">Support</h4>
+          <ul>
+            <li><a href="mailto:atesinkiki@gmail.com">atesinkiki@gmail.com</a></li>
+            <li><a href="legal.html#contact" data-i18n-en="Response SLA &amp; Contact" data-i18n-tr="Yanıt Süresi ve İletişim">Response SLA &amp; Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 WooCraft Ops · Refund Radar &amp; DeclineGuard</span>
+        <span data-i18n-en="Not affiliated with WooCommerce or Automattic. Payments handled by Merchant of Record at launch."
+              data-i18n-tr="WooCommerce veya Automattic ile bağlantılı değildir. Ödemeler yayın sonrası Merchant of Record üzerinden alınacaktır.">
+          Not affiliated with WooCommerce or Automattic. Payments handled by Merchant of Record at launch.
+        </span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>

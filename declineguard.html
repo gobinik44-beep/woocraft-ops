@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeclineGuard for WooCommerce — Safe Failed-Order Recovery | WooCraft Ops</title>
+  <meta name="description" content="Diagnose WooCommerce payment failures, isolate card-testing bot waves before emailing, and send signed one-click retry links. HPOS compatible, zero checkout bloat.">
+  <link rel="canonical" href="https://gobinik44-beep.github.io/woocraft-ops/declineguard.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n-en="Skip to content" data-i18n-tr="İçeriğe geç">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="6" fill="#0a6b66" stroke="#5fd1c7" stroke-width="1.5"/>
+          <path d="M9 11h14M9 16h9M9 21h14" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M21 14l3 2-3 2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>WooCraft Ops</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" data-i18n-en="Overview" data-i18n-tr="Genel Bakış">Overview</a>
+        <a href="refund-radar.html">Refund Radar</a>
+        <a href="declineguard.html" aria-current="page">DeclineGuard</a>
+        <a href="docs.html" data-i18n-en="Docs" data-i18n-tr="Doküman">Docs</a>
+        <a href="legal.html" data-i18n-en="Legal &amp; Refund" data-i18n-tr="Yasal &amp; İade">Legal &amp; Refund</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="tr" aria-pressed="false">TR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <h1>DeclineGuard for WooCommerce</h1>
+        <p data-i18n-en="Diagnose failed/pending payments, isolate card-testing bot waves before sending email, and trigger signed one-click payment retry links. Zero frontend checkout scripts. Queued behind Refund Radar on WordPress.org."
+           data-i18n-tr="Başarısız/bekleyen ödemeleri teşhis edin, e-posta göndermeden önce kart-test bot dalgalarını izole edin ve imzalı tek tık ödeme yenileme bağlantısı gönderin. WordPress.org'da ilk onay sonrası gönderilecektir.">
+          Diagnose failed/pending payments, isolate card-testing bot waves before sending email, and trigger signed one-click payment retry links. Zero frontend checkout scripts. Queued behind Refund Radar on WordPress.org.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap prose">
+        <h2 data-i18n-en="Why blind failed-order emails backfire" data-i18n-tr="Neden körleme başarısız sipariş e-postaları zarar verir">Why blind failed-order emails backfire</h2>
+        <p data-i18n-en="Automated bots test stolen cards on WooCommerce checkout in rapid bursts using randomized or dotted/aliased email addresses. Sending recovery emails to those failed orders drives hard bounces and spam complaints, tanking transactional deliverability for real buyers."
+           data-i18n-tr="Otomatik botlar çalıntı kartları hızlı patlamalar ve alias e-postalarla dener. Bu siparişlere kurtarma e-postası göndermek bounce ve spam şikayetlerini patlatarak gerçek müşterilere giden maillerinizi engeller.">
+          Automated bots test stolen cards on WooCommerce checkout in rapid bursts using randomized or dotted/aliased email addresses. Sending recovery emails to those failed orders drives hard bounces and spam complaints, tanking transactional deliverability for real buyers.
+        </p>
+
+        <h2 data-i18n-en="Free vs Pro comparison" data-i18n-tr="Ücretsiz ve Pro karşılaştırması">Free vs Pro comparison</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n-en="Capability" data-i18n-tr="Özellik">Capability</th>
+                <th data-i18n-en="Free ($0)" data-i18n-tr="Ücretsiz ($0)">Free ($0)</th>
+                <th>Pro ($59 / $119 / $199 yr)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-i18n-en="Word-boundary gateway note classifier (fraud &gt; SCA)" data-i18n-tr="Kelime-sınır gateway sınıflandırıcı (fraud &gt; SCA)">Word-boundary gateway note classifier (fraud &gt; SCA)</td><td>Yes</td><td>Yes</td></tr>
+              <tr><td data-i18n-en="10-min burst &amp; 30-min IP / Gmail-alias bot filter" data-i18n-tr="10 dk patlama ve 30 dk IP / Gmail-alias bot filtresi">10-min burst &amp; 30-min IP / Gmail-alias bot filter</td><td>Yes</td><td>Yes</td></tr>
+              <tr><td data-i18n-en="One-click retry email + 24-char signed opt-out token" data-i18n-tr="Tek tık ödeme e-postası + 24 karakter opt-out token">One-click retry email + 24-char signed opt-out token</td><td>Yes</td><td>Yes</td></tr>
+              <tr><td data-i18n-en="SMTP health test &amp; currency-separated totals" data-i18n-tr="SMTP sağlık testi ve para birimi ayrı toplamlar">SMTP health test &amp; currency-separated totals</td><td>Yes</td><td>Yes</td></tr>
+              <tr><td data-i18n-en="Turkish (tr_TR) &amp; English localization" data-i18n-tr="Türkçe (tr_TR) ve İngilizce dil desteği">Turkish (<code>tr_TR</code>) &amp; English localization</td><td>59 / 59</td><td>59 / 59</td></tr>
+              <tr><td data-i18n-en="Unique 3-step Action Scheduler sequence (30m / 6h / 24h)" data-i18n-tr="Benzersiz 3 adımlı Action Scheduler (30dk / 6s / 24s)">Unique 3-step Action Scheduler sequence (30m / 6h / 24h)</td><td>—</td><td>Yes</td></tr>
+              <tr><td data-i18n-en="Idempotency lock + pre-send bot re-check" data-i18n-tr="Idempotency kilidi + gönderim öncesi bot kontrolü">Idempotency lock + pre-send bot re-check</td><td>—</td><td>Yes</td></tr>
+              <tr><td data-i18n-en="Payment-after-email recovery attribution + HTTPS webhook" data-i18n-tr="E-posta sonrası ödeme sayımı + HTTPS webhook">Payment-after-email recovery attribution + HTTPS webhook</td><td>—</td><td>Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 data-i18n-en="Pro site tiers (Test Mode configured)" data-i18n-tr="Pro site paketleri (Test Modu hazır)">Pro site tiers (Test Mode configured)</h2>
+        <ul>
+          <li><strong>Single Site — $59/yr:</strong> <code>pdt_0NvAvZkLSMSymkX8BCUL2</code> (1 automatic license activation, 1 year)</li>
+          <li><strong>5 Sites — $119/yr:</strong> <code>pdt_0NvAvrRaqiGuFqXn9CyKm</code> (5 automatic license activations, 1 year)</li>
+          <li><strong>25 Sites — $199/yr:</strong> <code>pdt_0NvAw8iztkOiQbiffgExU</code> (25 automatic license activations, 1 year)</li>
+        </ul>
+
+        <div class="callout callout-warn">
+          <strong data-i18n-en="Honest status note:" data-i18n-tr="Şeffaf durum notu:">Honest status note:</strong>
+          <span data-i18n-en="WordPress.org allows one plugin in review per account at a time. DeclineGuard replaces an earlier draft slug that collided on WP.org; Plugin Check 2.2.0 will be re-run on the final ZIP right before submission after Refund Radar approval."
+                data-i18n-tr="WordPress.org aynı hesapta aynı anda yalnızca 1 eklenti incelemesine izin verir. DeclineGuard, çakışan önceki slug'ın yerine benzersiz olarak hazırlanmıştır; gönderim öncesi Plugin Check 2.2.0 yeniden çalıştırılacaktır.">
+            WordPress.org allows one plugin in review per account at a time. DeclineGuard replaces an earlier draft slug that collided on WP.org; Plugin Check 2.2.0 will be re-run on the final ZIP right before submission after Refund Radar approval.
+          </span>
+        </div>
+
+        <p style="margin-top:1.75rem;">
+          <a class="btn btn-primary" href="mailto:atesinkiki@gmail.com?subject=DeclineGuard%20Pro%20Launch%20Notification" data-i18n-en="Notify me when live checkout opens" data-i18n-tr="Canlı ödeme açıldığında haber ver">Notify me when live checkout opens</a>
+          <a class="btn btn-outline" href="docs.html#declineguard" style="margin-left:0.5rem;" data-i18n-en="Setup docs" data-i18n-tr="Kurulum dokümanı">Setup docs</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-footer-compact">
+    <div class="wrap footer-bottom">
+      <span>© 2026 WooCraft Ops · <a href="legal.html#refunds" style="color:#5fd1c7;">14-Day Refund Policy</a> · <a href="legal.html#privacy" style="color:#5fd1c7;">Privacy</a></span>
+      <a href="mailto:atesinkiki@gmail.com" style="color:#5fd1c7;">atesinkiki@gmail.com</a>
+    </div>
+  </footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — WooCraft Ops (Refund Radar &amp; DeclineGuard)</title>
+  <meta name="description" content="Installation, HPOS compatibility, Action Scheduler, WP-Cron, SMTP health test, CSV safety, and Turkish localization docs for Refund Radar and DeclineGuard.">
+  <link rel="canonical" href="https://gobinik44-beep.github.io/woocraft-ops/docs.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n-en="Skip to content" data-i18n-tr="İçeriğe geç">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="6" fill="#0a6b66" stroke="#5fd1c7" stroke-width="1.5"/>
+          <path d="M9 11h14M9 16h9M9 21h14" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M21 14l3 2-3 2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>WooCraft Ops</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" data-i18n-en="Overview" data-i18n-tr="Genel Bakış">Overview</a>
+        <a href="refund-radar.html">Refund Radar</a>
+        <a href="declineguard.html">DeclineGuard</a>
+        <a href="docs.html" aria-current="page" data-i18n-en="Docs" data-i18n-tr="Doküman">Docs</a>
+        <a href="legal.html" data-i18n-en="Legal &amp; Refund" data-i18n-tr="Yasal &amp; İade">Legal &amp; Refund</a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="tr" aria-pressed="false">TR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <h1 data-i18n-en="Technical Documentation" data-i18n-tr="Teknik Dokümantasyon">Technical Documentation</h1>
+        <p data-i18n-en="Verified directly against v1.0.0 source code for Refund Radar and DeclineGuard. English and Turkish setup guidance."
+           data-i18n-tr="Refund Radar ve DeclineGuard v1.0.0 kaynak koduyla birebir uyumlu kurulum ve operasyon rehberi.">
+          Verified directly against v1.0.0 source code for Refund Radar and DeclineGuard. English and Turkish setup guidance.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap doc-layout">
+        <aside class="doc-toc" aria-label="Contents">
+          <a href="#requirements" data-i18n-en="Requirements" data-i18n-tr="Gereksinimler">Requirements</a>
+          <a href="#refund-radar">Refund Radar</a>
+          <a href="#declineguard">DeclineGuard</a>
+          <a href="#localization" data-i18n-en="Turkish (tr_TR)" data-i18n-tr="Türkçe (tr_TR)">Turkish (tr_TR)</a>
+          <a href="#uninstall" data-i18n-en="Uninstall" data-i18n-tr="Kaldırma">Uninstall</a>
+        </aside>
+
+        <div class="prose">
+          <h2 id="requirements" data-i18n-en="System Requirements" data-i18n-tr="Sistem Gereksinimleri">System Requirements</h2>
+          <ul>
+            <li>WordPress <code>6.4+</code> (verified with WordPress <code>7.2</code> &amp; Plugin Check <code>2.2.0</code>)</li>
+            <li>WooCommerce <code>8.5+</code> (HPOS <code>custom_order_tables</code> declared compatible; header reads <code>WC tested up to: 9.6</code>)</li>
+            <li>PHP <code>8.0+</code> (unit tested on PHP <code>8.4.29</code>)</li>
+          </ul>
+
+          <h2 id="refund-radar">Refund Radar for WooCommerce</h2>
+          <ol>
+            <li data-i18n-en="Upload refund-radar-for-woocommerce to /wp-content/plugins/ and activate." data-i18n-tr="refund-radar-for-woocommerce klasörünü /wp-content/plugins/ içine yükleyip etkinleştirin.">Upload <code>refund-radar-for-woocommerce</code> to <code>/wp-content/plugins/</code> and activate.</li>
+            <li data-i18n-en="Open WooCommerce → Refund Radar and click Run Refund Scan." data-i18n-tr="WooCommerce → Refund Radar menüsünü açıp İade Taramasını Çalıştır düğmesine tıklayın.">Open <strong>WooCommerce → Refund Radar</strong> and click <strong>Run Refund Scan</strong>.</li>
+            <li data-i18n-en="Review mature cohorts (30d+ old) separately from pending orders and check unmapped-refund warnings (>20%)." data-i18n-tr="30g+ olgun kohortları bekleyen siparişlerden ayrı inceleyin ve >%20 eşlenmemiş iade uyarısına dikkat edin.">Review mature cohorts (30d+ old) separately from pending orders and check unmapped-refund warnings (&gt;20%).</li>
+          </ol>
+          <p data-i18n-en="CSV export uses pure RFC-4180 encoding and prefixes cells starting with =, +, -, or @ with a leading apostrophe to neutralize spreadsheet formula injection."
+             data-i18n-tr="CSV dışa aktarımı saf RFC-4180 kodlaması kullanır ve =, +, -, @ ile başlayan hücreleri kesme işaretiyle etkisizleştirir.">
+            CSV export uses pure RFC-4180 encoding and prefixes cells starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> with a leading apostrophe to neutralize spreadsheet formula injection.
+          </p>
+          <pre><code>// Pro daily Action Scheduler hook (cleaned up automatically on deactivation)
+rr_pro_daily_scan</code></pre>
+
+          <h2 id="declineguard">DeclineGuard for WooCommerce</h2>
+          <ol>
+            <li data-i18n-en="Upload declineguard-for-woocommerce to /wp-content/plugins/ and activate." data-i18n-tr="declineguard-for-woocommerce klasörünü /wp-content/plugins/ içine yükleyip etkinleştirin.">Upload <code>declineguard-for-woocommerce</code> to <code>/wp-content/plugins/</code> and activate.</li>
+            <li data-i18n-en="Open WooCommerce → Failed Orders (admin slug: declineguard) and run Send SMTP Test Email before emailing buyers." data-i18n-tr="WooCommerce → Failed Orders (slug: declineguard) ekranını açıp önce SMTP Test E-postası Gönder düğmesini doğrulayın.">Open <strong>WooCommerce → Failed Orders</strong> (admin slug: <code>declineguard</code>) and run <strong>Send SMTP Test Email</strong> before emailing buyers.</li>
+            <li data-i18n-en="Inspect gateway diagnosis and Bot Filter flags. Only click Send Retry Email on rows marked Likely real buyer." data-i18n-tr="Gateway teşhisini ve Bot Filtresi durumunu inceleyin. Yalnızca Gerçek alıcı adayı satırlara e-posta gönderin.">Inspect gateway diagnosis and <strong>Bot Filter</strong> flags. Only click <strong>Send Retry Email</strong> on rows marked <em>Likely real buyer</em>.</li>
+          </ol>
+          <p data-i18n-en="Every retry email carries a 24-character per-order opt-out token validated with constant-time hash_equals(). Pro runs unique 3-step Action Scheduler hooks at +30m, +6h, and +24h, re-checking bot waves before each send and unscheduling immediately when woocommerce_payment_complete fires."
+             data-i18n-tr="Her e-postada hash_equals() ile doğrulanan 24 karakterlik imzalı opt-out bağlantısı yer alır. Pro, +30dk, +6s ve +24s adımlarında benzersiz Action Scheduler kancaları çalıştırır ve ödeme tamamlanınca hemen iptal eder.">
+            Every retry email carries a 24-character per-order opt-out token validated with constant-time <code>hash_equals()</code>. Pro runs unique 3-step Action Scheduler hooks at <code>+30m</code>, <code>+6h</code>, and <code>+24h</code>, re-checking bot waves before each send and unscheduling immediately when <code>woocommerce_payment_complete</code> fires.
+          </p>
+
+          <h2 id="localization" data-i18n-en="Turkish (tr_TR) Localization" data-i18n-tr="Türkçe (tr_TR) Yerelleştirme">Turkish (<code>tr_TR</code>) Localization</h2>
+          <p data-i18n-en="When your WordPress site language is set to Türkçe (tr_TR), both plugins automatically load bundled .l10n.php (WP 6.5–7.2 fast array format) or binary .mo catalogs with zero extra translation plugin required."
+             data-i18n-tr="WordPress site diliniz Türkçe (tr_TR) olduğunda her iki eklenti de ek bir çeviri eklentisine ihtiyaç duymadan gömülü .l10n.php (WP 6.5–7.2 hızlı dizi formatı) veya .mo kataloglarını otomatik yükler.">
+            When your WordPress site language is set to <strong>Türkçe (<code>tr_TR</code>)</strong>, both plugins automatically load bundled <code>.l10n.php</code> (WP 6.5–7.2 fast array format) or binary <code>.mo</code> catalogs with zero extra translation plugin required.
+          </p>
+
+          <h2 id="uninstall" data-i18n-en="Clean Uninstall Behavior" data-i18n-tr="Temiz Kaldırma Davranışı">Clean Uninstall Behavior</h2>
+          <p data-i18n-en="Deleting DeclineGuard Free intentionally preserves customer _for_optout preferences so customers who unsubscribed are not emailed again if you reinstall. Refund Radar Free stores no customer PII and cleans its own options on uninstall."
+             data-i18n-tr="DeclineGuard Free kaldırıldığında, abonelikten çıkan müşterilere yeniden kurulumda tekrar e-posta gitmemesi için _for_optout tercihleri kasıtlı olarak korunur. Refund Radar Free hiç müşteri PII'ı saklamaz.">
+            Deleting DeclineGuard Free intentionally preserves customer <code>_for_optout</code> preferences so customers who unsubscribed are not emailed again if you reinstall. Refund Radar Free stores no customer PII and cleans its own options on uninstall.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-footer-compact">
+    <div class="wrap footer-bottom">
+      <span>© 2026 WooCraft Ops · <a href="legal.html#refunds" style="color:#5fd1c7;">14-Day Refund Policy</a></span>
+      <a href="mailto:atesinkiki@gmail.com" style="color:#5fd1c7;">atesinkiki@gmail.com</a>
+    </div>
+  </footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
