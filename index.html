@@ -102,8 +102,8 @@
               <span id="gate-detail" data-i18n-en="Click any row to isolate that cohort's calculation rule." data-i18n-tr="Herhangi bir satıra tıklayarak o kohortun kuralını izole edin.">Click any row to isolate that cohort's calculation rule.</span>
             </div>
             <div class="gate-controls" id="gate-filters"></div>
-            <div class="manifest-table-wrap" id="gate-mount"></div>
-            <div class="gate-summary" id="gate-summary"></div>
+            <div class="manifest-table-wrap" id="gate-mount" data-sample="synthetic"></div>
+            <div class="gate-summary" id="gate-summary" data-sample="synthetic"></div>
           </div>
         </div>
       </div>
@@ -163,28 +163,28 @@
 
         <article class="product-band">
           <figure class="diagram-frame">
-            <svg viewBox="0 0 460 190" width="100%" role="img" aria-label="DeclineGuard card-testing filter diagram">
-              <rect x="8" y="16" width="124" height="156" rx="6" fill="#0e2738"/>
-              <text x="70" y="42" text-anchor="middle" fill="#ffffff" font-family="Public Sans, sans-serif" font-size="12" font-weight="700">Failed Orders</text>
-              <text x="70" y="68" text-anchor="middle" fill="#adc2d1" font-family="JetBrains Mono, monospace" font-size="10">#101–103 burst</text>
-              <text x="70" y="90" text-anchor="middle" fill="#adc2d1" font-family="JetBrains Mono, monospace" font-size="10">#104–106 do_not_honor</text>
-              <text x="70" y="118" text-anchor="middle" fill="#5fd1c7" font-family="JetBrains Mono, monospace" font-size="10">#107 3DS timeout</text>
-              <text x="70" y="140" text-anchor="middle" fill="#5fd1c7" font-family="JetBrains Mono, monospace" font-size="10">#201 NAT (3d span)</text>
-              <path d="M132 68h44M132 130h44" stroke="#98a8b5" stroke-width="2"/>
-              <rect x="178" y="22" width="136" height="68" rx="6" fill="#fbe9e7" stroke="#b9382c" stroke-width="1.5"/>
-              <text x="246" y="48" text-anchor="middle" fill="#8f261c" font-family="Public Sans, sans-serif" font-size="12" font-weight="700">Fraud / Bot Gate</text>
-              <text x="246" y="68" text-anchor="middle" fill="#6e1c14" font-family="JetBrains Mono, monospace" font-size="10">10m burst · Gmail alias</text>
-              <rect x="178" y="106" width="136" height="60" rx="6" fill="#e1f1ef" stroke="#0a6b66" stroke-width="1.5"/>
-              <text x="246" y="132" text-anchor="middle" fill="#064d49" font-family="Public Sans, sans-serif" font-size="12" font-weight="700">Real Buyer Lane</text>
-              <text x="246" y="150" text-anchor="middle" fill="#064d49" font-family="JetBrains Mono, monospace" font-size="10">Signed opt-out token</text>
-              <path d="M314 56h32" stroke="#b9382c" stroke-width="2"/>
-              <path d="M314 136h32" stroke="#0a6b66" stroke-width="2"/>
-              <rect x="348" y="28" width="104" height="54" rx="6" fill="#ffffff" stroke="#b9382c" stroke-width="1.5"/>
-              <text x="400" y="52" text-anchor="middle" fill="#8f261c" font-family="Public Sans, sans-serif" font-size="11" font-weight="700">NO EMAIL</text>
-              <text x="400" y="68" text-anchor="middle" fill="#6e1c14" font-family="JetBrains Mono, monospace" font-size="9">HTTPS alert (Pro)</text>
-              <rect x="348" y="110" width="104" height="54" rx="6" fill="#0a6b66"/>
-              <text x="400" y="134" text-anchor="middle" fill="#ffffff" font-family="Public Sans, sans-serif" font-size="11" font-weight="700">Retry Link</text>
-              <text x="400" y="150" text-anchor="middle" fill="#d6ebe8" font-family="JetBrains Mono, monospace" font-size="9">30m / 6h / 24h</text>
+            <svg viewBox="0 0 476 190" width="100%" role="img" aria-label="DeclineGuard card-testing filter diagram">
+              <rect x="6" y="16" width="144" height="156" rx="6" fill="#0e2738"/>
+              <text x="78" y="42" text-anchor="middle" fill="#ffffff" font-family="Public Sans, sans-serif" font-size="12" font-weight="700">Failed Orders</text>
+              <text x="78" y="68" text-anchor="middle" fill="#adc2d1" font-family="JetBrains Mono, monospace" font-size="9.5">#101–103 burst</text>
+              <text x="78" y="90" text-anchor="middle" fill="#adc2d1" font-family="JetBrains Mono, monospace" font-size="9">#104–106 do_not_honor</text>
+              <text x="78" y="118" text-anchor="middle" fill="#5fd1c7" font-family="JetBrains Mono, monospace" font-size="9.5">#107 3DS timeout</text>
+              <text x="78" y="140" text-anchor="middle" fill="#5fd1c7" font-family="JetBrains Mono, monospace" font-size="9.5">#201 NAT (3d span)</text>
+              <path d="M150 68h34M150 130h34" stroke="#98a8b5" stroke-width="2"/>
+              <rect x="186" y="22" width="144" height="68" rx="6" fill="#fbe9e7" stroke="#b9382c" stroke-width="1.5"/>
+              <text x="258" y="48" text-anchor="middle" fill="#8f261c" font-family="Public Sans, sans-serif" font-size="12" font-weight="700">Fraud / Bot Gate</text>
+              <text x="258" y="68" text-anchor="middle" fill="#6e1c14" font-family="JetBrains Mono, monospace" font-size="9.5">10m burst · Gmail alias</text>
+              <rect x="186" y="106" width="144" height="60" rx="6" fill="#e1f1ef" stroke="#0a6b66" stroke-width="1.5"/>
+              <text x="258" y="132" text-anchor="middle" fill="#064d49" font-family="Public Sans, sans-serif" font-size="12" font-weight="700">Real Buyer Lane</text>
+              <text x="258" y="150" text-anchor="middle" fill="#064d49" font-family="JetBrains Mono, monospace" font-size="9.5">Signed opt-out token</text>
+              <path d="M330 56h30" stroke="#b9382c" stroke-width="2"/>
+              <path d="M330 136h30" stroke="#0a6b66" stroke-width="2"/>
+              <rect x="362" y="28" width="108" height="54" rx="6" fill="#ffffff" stroke="#b9382c" stroke-width="1.5"/>
+              <text x="416" y="52" text-anchor="middle" fill="#8f261c" font-family="Public Sans, sans-serif" font-size="11" font-weight="700">NO EMAIL</text>
+              <text x="416" y="68" text-anchor="middle" fill="#6e1c14" font-family="JetBrains Mono, monospace" font-size="9">HTTPS alert (Pro)</text>
+              <rect x="362" y="110" width="108" height="54" rx="6" fill="#0a6b66"/>
+              <text x="416" y="134" text-anchor="middle" fill="#ffffff" font-family="Public Sans, sans-serif" font-size="11" font-weight="700">Retry Link</text>
+              <text x="416" y="150" text-anchor="middle" fill="#d6ebe8" font-family="JetBrains Mono, monospace" font-size="9">30m / 6h / 24h</text>
             </svg>
             <figcaption data-i18n-en="Threshold logic matches FOR_Classifier in v1.0.0" data-i18n-tr="Eşik mantığı v1.0.0 FOR_Classifier ile birebir eşleşir">Threshold logic matches FOR_Classifier in v1.0.0</figcaption>
           </figure>
